@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mise — Kitchen Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --green: #25D366;
+    --green-dark: #128C7E;
+    --green-dim: rgba(37,211,102,0.12);
+    --green-border: rgba(37,211,102,0.3);
+    --white: #f5f5f0;
+    --gray: #888;
+    --gray-dim: rgba(255,255,255,0.06);
+    --gray-border: rgba(255,255,255,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--gray-border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--green);
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: #20c55a; }
+
+  /* ---- SECTIONS ---- */
+  section { position: relative; z-index: 1; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding: 140px 48px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 7vw, 100px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(245,245,240,0.7);
+    line-height: 1.5;
+    margin-bottom: 48px;
+    max-width: 480px;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--green);
+    padding: 16px 32px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: #20c55a;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    border: 1px solid var(--gray-border);
+    padding: 16px 32px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* ---- WHATSAPP MOCKUP ---- */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .wa-phone {
+    width: 320px;
+    background: #111;
+    border-radius: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .wa-header {
+    background: #128C7E;
+    padding: 16px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wa-back { color: #fff; font-size: 18px; opacity: 0.9; }
+
+  .wa-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: #0a0a0a;
+    letter-spacing: 0.05em;
+  }
+
+  .wa-info { flex: 1; }
+  .wa-name { font-size: 15px; font-weight: 500; color: #fff; line-height: 1.2; }
+  .wa-status { font-size: 12px; color: rgba(255,255,255,0.8); }
+
+  .wa-body {
+    padding: 16px 12px;
+    background: #0e1117;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wa-date {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .wa-msg {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    position: relative;
+  }
+
+  .wa-msg.out {
+    align-self: flex-end;
+    background: #005C4B;
+    color: #e8f5e9;
+    border-radius: 12px 12px 2px 12px;
+  }
+
+  .wa-msg.in {
+    align-self: flex-start;
+    background: #1f2c34;
+    color: #e8f5e9;
+    border-radius: 12px 12px 12px 2px;
+  }
+
+  .wa-msg .wa-time {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    display: block;
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  .wa-allergen-card {
+    background: #1f2c34;
+    border-radius: 12px 12px 12px 2px;
+    overflow: hidden;
+    max-width: 88%;
+    align-self: flex-start;
+    border: 1px solid rgba(37,211,102,0.2);
+  }
+
+  .wa-card-header {
+    background: #128C7E;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .wa-card-body { padding: 10px 12px; }
+
+  .wa-card-dish {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e8f5e9;
+    margin-bottom: 6px;
+  }
+
+  .wa-allergen-row {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin: 3px 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .wa-tag-present {
+    display: inline-block;
+    background: rgba(220,50,50,0.3);
+    color: #ff8a80;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .wa-tag-safe {
+    display: inline-block;
+    background: rgba(37,211,102,0.2);
+    color: var(--green);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .wa-input {
+    background: #1f2c34;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .wa-input-field {
+    flex: 1;
+    background: #2a3942;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .wa-send {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  /* ---- STRIP ---- */
+  .strip {
+    border-top: 1px solid var(--gray-border);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 20px 48px;
+    overflow: hidden;
+  }
+
+  .strip-inner {
+    display: flex;
+    gap: 64px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .strip-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .strip-item::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- OBJECTION ---- */
+  .objection {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 48px;
+    text-align: center;
+  }
+
+  .objection h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  .objection h2 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .objection p {
+    font-size: 18px;
+    color: rgba(245,245,240,0.6);
+    max-width: 560px;
+    margin: 0 auto 64px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+  }
+
+  .three-item {
+    background: var(--black);
+    padding: 48px 40px;
+    text-align: left;
+  }
+
+  .three-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.3;
+  }
+
+  .three-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .three-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .three-desc {
+    font-size: 14px;
+    color: rgba(245,245,240,0.55);
+    line-height: 1.6;
+  }
+
+  /* ---- FEATURES ---- */
+  .features {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 48px 120px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  .features h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 4vw, 60px);
+    letter-spacing: 0.02em;
+    margin-bottom: 64px;
+    max-width: 600px;
+    line-height: 1.05;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+  }
+
+  .feature-card {
+    background: var(--black);
+    padding: 36px 28px;
+    transition: background 0.2s;
+  }
+
+  .feature-card:hover { background: var(--gray-dim); }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .feature-desc {
+    font-size: 13px;
+    color: rgba(245,245,240,0.5);
+    line-height: 1.6;
+  }
+
+  /* ---- DARK SECTION ---- */
+  .dark-section {
+    background: #050505;
+    border-top: 1px solid var(--gray-border);
+    border-bottom: 1px solid var(--gray-border);
+  }
+
+  .dark-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .dark-inner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 5vw, 72px);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 28px;
+  }
+
+  .dark-inner h2 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .dark-inner p {
+    font-size: 16px;
+    color: rgba(245,245,240,0.55);
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+  }
+
+  .stat {
+    background: #050505;
+    padding: 28px 24px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--green);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* ---- CONVERSATION DEMO ---- */
+  .demo-block {
+    background: #0e1117;
+    border: 1px solid var(--green-border);
+    border-radius: 4px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .demo-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .demo-header::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  .demo-msg {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 90%;
+  }
+
+  .demo-msg.staff {
+    background: #005C4B;
+    color: #e8f5e9;
+    align-self: flex-end;
+    margin-left: auto;
+  }
+
+  .demo-msg.mise {
+    background: #1f2c34;
+    color: #e8f5e9;
+    border-left: 2px solid var(--green);
+  }
+
+  .demo-msg strong { color: #fff; font-weight: 500; }
+  .demo-msg .present { color: #ff8a80; }
+  .demo-msg .safe { color: var(--green); }
+
+  /* ---- PRICING ---- */
+  .pricing {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 48px;
+  }
+
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .pricing-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 5vw, 72px);
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+  }
+
+  .pricing-header p {
+    font-size: 16px;
+    color: rgba(245,245,240,0.55);
+  }
+
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: var(--black);
+    padding: 56px 48px;
+  }
+
+  .pricing-card.featured {
+    background: var(--green-dim);
+    border: 1px solid var(--green-border);
+    margin: -1px;
+    position: relative;
+  }
+
+  .pricing-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--green);
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+
+  .pricing-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 16px;
+  }
+
+  .pricing-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .pricing-amount span {
+    font-size: 28px;
+    vertical-align: super;
+    color: var(--green);
+  }
+
+  .pricing-period {
+    font-size: 13px;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 36px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 40px;
+  }
+
+  .pricing-features li {
+    font-size: 14px;
+    color: rgba(245,245,240,0.7);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pricing-features li::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 1px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    background: var(--green);
+    padding: 100px 48px;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    letter-spacing: 0.02em;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .cta-section p {
+    font-size: 18px;
+    color: rgba(0,0,0,0.65);
+    margin-bottom: 48px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .email-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto 16px;
+  }
+
+  .email-form input {
+    flex: 1;
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.2);
+    border-right: none;
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--black);
+    outline: none;
+  }
+
+  .email-form input::placeholder { color: rgba(0,0,0,0.45); }
+
+  .email-form button {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--green);
+    border: none;
+    padding: 16px 28px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .email-form button:hover { background: #1a1a1a; }
+
+  .cta-note {
+    font-size: 12px;
+    color: rgba(0,0,0,0.5);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--gray-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--green); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* ---- ANIMATIONS ---- */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 48px; }
+    .hero-visual { display: none; }
+    .three-col { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .dark-inner { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+    .pricing-cards { grid-template-columns: 1fr; }
+    .objection { padding: 80px 24px; }
+    .features { padding: 60px 24px 80px; }
+    .pricing { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .email-form { flex-direction: column; }
+    .email-form input { border-right: 1px solid rgba(0,0,0,0.2); border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MISE<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta">Book a Demo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-up">
+    <div class="hero-tag">Kitchen Intelligence · Live at Lulu Bondi</div>
+    <h1>Your Venue's<em>Brain on</em>WhatsApp.</h1>
+    <p class="hero-sub">
+      <strong>Your staff already know how to use it.</strong><br>
+      No app. No training. No login. Instant access to allergens, recipes, rosters, and food costs — right where your team already is.
+    </p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-primary">Get Mise for your Venue</a>
+      <a href="#how" class="btn-secondary">See how it works</a>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-up">
+    <div class="wa-phone">
+      <div class="wa-header">
+        <div class="wa-back">‹</div>
+        <div class="wa-avatar">M</div>
+        <div class="wa-info">
+          <div class="wa-name">Mise · Kitchen AI</div>
+          <div class="wa-status">● online</div>
+        </div>
+      </div>
+      <div class="wa-body">
+        <div class="wa-date">TODAY</div>
+
+        <div class="wa-msg out">
+          Does the Wagyu Gyoza contain gluten?
+          <span class="wa-time">18:02</span>
+        </div>
+
+        <div class="wa-allergen-card">
+          <div class="wa-card-header">🔍 Allergen Check · Wagyu Gyoza</div>
+          <div class="wa-card-body">
+            <div class="wa-card-dish">Wagyu Gyoza</div>
+            <div class="wa-allergen-row">Gluten <span class="wa-tag-present">PRESENT</span></div>
+            <div class="wa-allergen-row">Coeliac Safe <span class="wa-tag-present">NO</span></div>
+            <div class="wa-allergen-row">GF Option <span class="wa-tag-safe">AVAILABLE</span></div>
+          </div>
+        </div>
+
+        <div class="wa-msg out">
+          Who's on kitchen tonight?
+          <span class="wa-time">18:04</span>
+        </div>
+
+        <div class="wa-msg in">
+          <strong>Evening Kitchen — Tue 27 May</strong><br>
+          Head Chef: Marco (Grill)<br>
+          Sous: Priya (Prep)<br>
+          Commis: James (Wash)<br>
+          <span style="color: var(--green); font-size: 12px;">▸ Full roster on request</span>
+          <span class="wa-time">18:04</span>
+        </div>
+      </div>
+      <div class="wa-input">
+        <div class="wa-input-field">Type a message...</div>
+        <div class="wa-send">▶</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Allergen Matrix</span>
+    <span class="strip-item">Kitchen Roster</span>
+    <span class="strip-item">Recipe Lookup</span>
+    <span class="strip-item">FOH Scheduling</span>
+    <span class="strip-item">Supplier Orders</span>
+    <span class="strip-item">Food Cost Calculator</span>
+    <span class="strip-item">Playlist Intelligence</span>
+    <span class="strip-item">Kitchen Conversions</span>
+    <span class="strip-item">Language Detection</span>
+    <span class="strip-item">Allergen Matrix</span>
+    <span class="strip-item">Kitchen Roster</span>
+    <span class="strip-item">Recipe Lookup</span>
+    <span class="strip-item">FOH Scheduling</span>
+    <span class="strip-item">Supplier Orders</span>
+    <span class="strip-item">Food Cost Calculator</span>
+    <span class="strip-item">Playlist Intelligence</span>
+    <span class="strip-item">Kitchen Conversions</span>
+    <span class="strip-item">Language Detection</span>
+  </div>
+</div>
+
+<!-- OBJECTION KILLER -->
+<section class="objection" id="how">
+  <div class="section-label">The Objection Killer</div>
+  <h2>"My staff <em>won't</em> use it."</h2>
+  <p>Every venue owner says it. Mise makes it irrelevant. Your team is already on WhatsApp — all day, every day. No app to download, no password to forget, no training required.</p>
+
+  <div class="three-col fade-up">
+    <div class="three-item">
+      <div class="three-num">01</div>
+      <div class="three-label">No app</div>
+      <div class="three-title">Just WhatsApp</div>
+      <div class="three-desc">Works on every phone your staff already own. Android, iPhone, old or new. If they can send a message, they can use Mise.</div>
+    </div>
+    <div class="three-item">
+      <div class="three-num">02</div>
+      <div class="three-label">No training</div>
+      <div class="three-title">Plain English</div>
+      <div class="three-desc">Staff ask in plain language — or their own language. Mise detects and replies in kind. Spanish, Mandarin, Japanese — it handles it.</div>
+    </div>
+    <div class="three-item">
+      <div class="three-num">03</div>
+      <div class="three-label">No guessing</div>
+      <div class="three-title">Your Data Only</div>
+      <div class="three-desc">Mise only answers from your venue's actual data. No hallucinations on allergens. No approximations. PRESENT or NOT PRESENT — that's it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">What Mise Knows</div>
+  <h2>Everything your kitchen runs on. In one message.</h2>
+
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <span class="feature-icon">⚠️</span>
+      <div class="feature-title">Allergen Safety</div>
+      <div class="feature-desc">Full PRESENT/NOT PRESENT matrix. GF vs Coeliac Safe distinction. Staff notes per dish. Never guess on allergens.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">📋</span>
+      <div class="feature-title">Recipe Lookup</div>
+      <div class="feature-desc">Actual kitchen recipes — ingredients, quantities, method steps. Perfect for new hires or seasonal menu rollouts.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">👥</span>
+      <div class="feature-title">Roster Intelligence</div>
+      <div class="feature-desc">Kitchen and FOH rosters. Gap analysis, sick cover suggestions, sectioning recommendations. Who's on, who's off.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">📦</span>
+      <div class="feature-title">Supplier Orders</div>
+      <div class="feature-desc">Generate formatted supplier orders by message. Knows each supplier's contact method and order template.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">💰</span>
+      <div class="feature-title">Food Cost Calculator</div>
+      <div class="feature-desc">Real-time food cost with yield calculations. Know your margins on every dish without leaving the kitchen.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">⚖️</span>
+      <div class="feature-title">Kitchen Conversions</div>
+      <div class="feature-desc">Instant measurement conversions — tbsp, tsp, cup, grams. The question chefs ask twenty times a service, answered instantly.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">🎵</span>
+      <div class="feature-title">Playlist Intelligence</div>
+      <div class="feature-desc">Right vibe for the right moment. Mise knows your Spotify playlists by energy, service time, and mood.</div>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">🌍</span>
+      <div class="feature-title">Language Detection</div>
+      <div class="feature-desc">Replies in the language your staff message in. Multilingual kitchens, one system. No friction, no exclusion.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS / LIVE DEMO -->
+<div class="dark-section">
+  <div class="dark-inner">
+    <div>
+      <div class="section-label">Live at Lulu Bondi</div>
+      <h2>Built in a real kitchen.<em>For real kitchens.</em></h2>
+      <p>Mise isn't a concept. It's running tonight at Lulu Bondi, a Pan-Asian Bar and Kitchen in Bondi Beach. Head Chef Bryan built it because he needed it — and now it's available for every venue that does too.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">0</div>
+          <div class="stat-label">App installs required</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">&lt;2s</div>
+          <div class="stat-label">Average response time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Kitchen intelligence</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Training sessions needed</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="demo-block">
+        <div class="demo-header">Live conversation · Lulu Bondi</div>
+
+        <div class="demo-msg staff">
+          Is the Bangkok Corn GF?
+        </div>
+        <div class="demo-msg mise">
+          <strong>Bangkok Corn</strong> — GF: ✓ Gluten Free · Coeliac Safe: ✓<br>
+          <span class="safe">Nuts: NOT PRESENT · Shellfish: NOT PRESENT</span><br>
+          <span class="safe">Dairy: NOT PRESENT · Soy: NOT PRESENT</span>
+        </div>
+
+        <div class="demo-msg staff">
+          Need a recipe for the yuzu dressing
+        </div>
+        <div class="demo-msg mise">
+          <strong>Yuzu Dressing</strong><br>
+          60ml yuzu juice · 40ml rice wine vinegar<br>
+          20ml sesame oil · 15ml soy sauce<br>
+          10g ginger (grated) · 5g sugar<br>
+          <span style="color: rgba(255,255,255,0.5); font-size: 12px;">Whisk together, adjust seasoning to taste.</span>
+        </div>
+
+        <div class="demo-msg staff">
+          Who's covering Prep section tonight?
+        </div>
+        <div class="demo-msg mise">
+          <strong>Prep — Tue 27 May</strong><br>
+          Priya (Sous) · starts 15:00<br>
+          James (Commis) · starts 16:00<br>
+          <span class="safe">No gaps. Fully covered.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header fade-up">
+    <div class="section-label">Pricing</div>
+    <h2>Simple. No surprises.</h2>
+    <p>Setup covers your full onboarding and allergen validation. Monthly covers everything else.</p>
+  </div>
+
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <div class="pricing-label">One-time</div>
+      <div class="pricing-amount"><span>$</span>500</div>
+      <div class="pricing-period">Setup fee</div>
+      <ul class="pricing-features">
+        <li>Full data onboarding</li>
+        <li>Allergen matrix setup + validation</li>
+        <li>Menu, recipes, staff loaded</li>
+        <li>WhatsApp number configured</li>
+        <li>30-minute onboarding call</li>
+      </ul>
+      <a href="#waitlist" class="btn-secondary" style="display:block; text-align:center;">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Monthly</div>
+      <div class="pricing-label">Per venue</div>
+      <div class="pricing-amount"><span>$</span>149</div>
+      <div class="pricing-period">per month</div>
+      <ul class="pricing-features">
+        <li>Unlimited WhatsApp queries</li>
+        <li>All modules included</li>
+        <li>Data updates as needed</li>
+        <li>Multi-language support</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a href="#waitlist" class="btn-primary" style="display:block; text-align:center;">Book a Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="waitlist">
+  <h2>Stop managing.<br>Start cooking.</h2>
+  <p>Get Mise running in your venue in under 30 minutes. No contracts. No complexity. Just WhatsApp.</p>
+  <div class="email-form">
+    <input type="email" placeholder="your@restaurant.com.au">
+    <button type="button">Book Demo →</button>
+  </div>
+  <div class="cta-note">Free setup consultation. No credit card required.</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">MISE<span>.</span></a>
+  <div class="footer-copy">© 2026 EntityPro. Built for the line.</div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
