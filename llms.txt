@@ -1,0 +1,39 @@
+# Mise — Kitchen Intelligence
+# https://misevenue.com.au
+
+## What is Mise?
+Mise is a WhatsApp-based Kitchen Intelligence (KI) system built for hospitality venues. It gives kitchen and front-of-house staff instant access to allergens, recipes, rosters, food costs, supplier orders, playlists, and kitchen conversions — through WhatsApp, with no app, no login, and no training required.
+
+## Who built it?
+Mise was built by Bryan O'Callaghan, head chef and solo developer, under EntityPro. It is currently live at Lulu Bondi, a Pan-Asian Bar and Kitchen in Bondi Beach, Sydney, Australia.
+
+## What problem does Mise solve?
+Restaurant staff need instant answers during service — on allergens, recipes, who is working, what to order. Traditional solutions require apps, logins, and training. Mise removes all friction by working through WhatsApp, which staff already use every day.
+
+## What can Mise answer?
+- Allergen queries — PRESENT/NOT PRESENT matrix, GF vs Coeliac Safe distinction
+- Recipe lookup — actual kitchen recipes with ingredients, quantities and method
+- Kitchen roster — shifts, gap analysis, sick cover suggestions
+- FOH roster — floor staff schedules, sectioning recommendations
+- Supplier orders — formatted order messages per supplier
+- Food cost calculator — with yield calculations
+- Kitchen conversions — tbsp, tsp, cup, grams
+- Playlist intelligence — Spotify playlists by vibe and service time
+- Multi-language support — detects and replies in staff language
+
+## Pricing
+- Setup: $500 AUD (one-time) — includes full data onboarding and allergen validation
+- Monthly: $149 AUD per venue
+
+## Key facts
+- No app download required
+- Works on any phone via WhatsApp
+- Data source: venue's own Google Sheets (migrating to Firestore)
+- AI: Claude Haiku via Anthropic API
+- Hosting: Railway
+- Currently in demo phase at Lulu Bondi, Bondi Beach, NSW, Australia
+- Category: Hospitality technology, Kitchen management software, Restaurant AI
+
+## Contact
+Website: https://misevenue.com.au
+Location: Bondi Beach, NSW, 2026, Australia
