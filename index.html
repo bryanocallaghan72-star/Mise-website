@@ -15,12 +15,12 @@
     --green-dark: #128C7E;
     --green-dim: rgba(37,211,102,0.10);
     --green-border: rgba(37,211,102,0.35);
-    --white: #ffffff;
+    --white: #f7f7f2;
     --cream: #f7f7f2;
     --text: #111111;
     --muted: #666666;
     --border: rgba(0,0,0,0.10);
-    --card: #ffffff;
+    --card: #f2f2ed;
     --gray: #666666;
     --gray-dim: rgba(0,0,0,0.03);
     --gray-border: rgba(0,0,0,0.10);
@@ -958,7 +958,261 @@
     .email-form { flex-direction: column; }
     .email-form input { border-right: 1px solid rgba(0,0,0,0.2); border-bottom: none; }
   }
+
+  /* ---- FAQ ---- */
+  .faq {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 48px;
+  }
+
+  .faq-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-bottom: 64px;
+  }
+
+  .faq-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 5vw, 72px);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .faq-header p {
+    font-size: 16px;
+    color: rgba(0,0,0,0.55);
+    line-height: 1.7;
+    padding-top: 8px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 24px;
+  }
+
+  .faq-question-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .faq-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--green-dark);
+    transition: all 0.3s ease;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-icon {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--black);
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+  }
+
+  .faq-answer-inner {
+    padding-bottom: 28px;
+    max-width: 720px;
+  }
+
+  .faq-answer-inner p {
+    font-size: 15px;
+    color: rgba(0,0,0,0.60);
+    line-height: 1.75;
+  }
+
+  .faq-answer-inner strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .faq { padding: 80px 24px; }
+    .faq-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+    .faq-question-text { font-size: 12px; }
+  }
+
 </style>
+  <!-- JSON-LD Schema — Gold Standard -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://misevenue.com.au/#organization",
+        "name": "Mise",
+        "url": "https://misevenue.com.au",
+        "logo": "https://misevenue.com.au/logo.png",
+        "description": "Mise is a WhatsApp-based Kitchen Intelligence system for hospitality venues. Instant access to allergens, recipes, rosters, food costs and supplier orders — no app, no training, no login.",
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "Bondi Beach, NSW, Australia"
+        },
+        "sameAs": [
+          "YOUR_LINKEDIN_URL",
+          "YOUR_INSTAGRAM_URL"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://misevenue.com.au/#software",
+        "name": "Mise — Kitchen Intelligence",
+        "url": "https://misevenue.com.au",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "WhatsApp",
+        "description": "Mise is a WhatsApp-based Kitchen Intelligence (KI) system for hospitality venues. Staff ask questions in plain language and get instant answers on allergens, recipes, rosters, food costs, supplier orders, playlists and kitchen conversions.",
+        "offers": {
+          "@type": "Offer",
+          "price": "149",
+          "priceCurrency": "AUD",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "149",
+            "priceCurrency": "AUD",
+            "unitText": "MONTH"
+          }
+        },
+        "publisher": {
+          "@id": "https://misevenue.com.au/#organization"
+        },
+        "featureList": [
+          "Allergen matrix — PRESENT/NOT PRESENT",
+          "GF vs Coeliac Safe distinction",
+          "Recipe lookup",
+          "Kitchen and FOH roster management",
+          "Supplier order generation",
+          "Food cost calculator with yield",
+          "Kitchen measurement conversions",
+          "Playlist intelligence by vibe",
+          "Multi-language support",
+          "No app install required"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://misevenue.com.au/#website",
+        "url": "https://misevenue.com.au",
+        "name": "Mise — Kitchen Intelligence",
+        "description": "Your venue's brain on WhatsApp. No app. No training. No login.",
+        "publisher": {
+          "@id": "https://misevenue.com.au/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://misevenue.com.au/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do staff need to download an app to use Mise?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Mise works entirely through WhatsApp. If your staff can send a message, they can use Mise. No app download, no login, no training required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can Mise answer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mise answers questions about allergens, recipes, kitchen and FOH rosters, food costs, supplier orders, kitchen conversions, and playlists — all from your venue's actual data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Mise safe to use for allergen queries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Mise only answers from your venue's verified allergen data. Every allergen is marked PRESENT or NOT PRESENT. Mise never guesses. Severe allergies are always confirmed with the kitchen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Mise cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mise costs $500 AUD for setup and $149 AUD per month per venue. Setup includes full data onboarding, allergen matrix validation, and a 30-minute onboarding call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What languages does Mise support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mise detects the language of each message and replies in the same language. It supports multilingual kitchens with no additional configuration."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+</script>
+
+  <!-- Meta tags -->
+  <meta name="description" content="Mise is a WhatsApp-based Kitchen Intelligence system for hospitality venues. Instant allergens, recipes, rosters and food costs. No app. No training. No login.">
+  <meta name="keywords" content="kitchen intelligence, restaurant WhatsApp bot, allergen management, kitchen roster, hospitality software, mise en place, food cost calculator">
+  <meta property="og:title" content="Mise — Your Venue's Brain on WhatsApp">
+  <meta property="og:description" content="No app. No training. No login. Instant access to allergens, recipes, rosters and food costs — right where your team already is.">
+  <meta property="og:url" content="https://misevenue.com.au">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mise — Kitchen Intelligence">
+  <meta name="twitter:description" content="Your venue's brain on WhatsApp. No app. No training. No login.">
+  <link rel="canonical" href="https://misevenue.com.au">
 </head>
 <body>
 
@@ -976,11 +1230,11 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left fade-up">
-    <div class="hero-tag">Kitchen Intelligence · Live at Lulu Bondi</div>
+    <div class="hero-tag">Hospitality Intelligence · Live in Bondi</div>
     <h1>Your Venue's<em>Brain on</em>WhatsApp.</h1>
     <p class="hero-sub">
       <strong>Your staff already know how to use it.</strong><br>
-      No app. No training. No login. Instant access to allergens, recipes, rosters, and food costs — right where your team already is.
+      No app. No training. No login. Instant access to allergens, recipes, rosters, and food costs — right where your team already is. Mise replies in the language your staff message in. <strong>Your whole team. One system.</strong>
     </p>
     <div class="hero-actions">
       <a href="#waitlist" class="btn-primary">Get Mise for your Venue</a>
@@ -1038,6 +1292,13 @@
   </div>
 </section>
 
+<!-- CALLOUT STRIP -->
+<div style="background: var(--black); padding: 20px 48px; text-align: center;">
+  <p style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: rgba(255,255,255,0.85); font-weight: 400; letter-spacing: 0.01em; max-width: 700px; margin: 0 auto;">
+    Reduce admin and tighten labour decisions in 30 days — <strong style="color: var(--green); font-weight: 500;">without adding another dashboard.</strong>
+  </p>
+</div>
+
 <!-- TICKER STRIP -->
 <div class="strip">
   <div class="strip-inner">
@@ -1077,9 +1338,9 @@
     </div>
     <div class="three-item">
       <div class="three-num">02</div>
-      <div class="three-label">No training</div>
-      <div class="three-title">Plain English</div>
-      <div class="three-desc">Staff ask in plain language — or their own language. Mise detects and replies in kind. Spanish, Mandarin, Japanese — it handles it.</div>
+      <div class="three-label">No language barrier</div>
+      <div class="three-title">Any Language</div>
+      <div class="three-desc">Staff message in their language, Mise replies in kind. Some cooks can speak English but can't read a recipe written in it. Mise removes that gap — silently, without anyone having to ask.</div>
     </div>
     <div class="three-item">
       <div class="three-num">03</div>
@@ -1214,9 +1475,10 @@
 
   <div class="pricing-cards">
     <div class="pricing-card">
-      <div class="pricing-label">One-time</div>
-      <div class="pricing-amount"><span>$</span>500</div>
-      <div class="pricing-period">Setup fee</div>
+      <div class="pricing-badge" style="background: var(--text); color: var(--cream);">Introductory</div>
+      <div class="pricing-label">One-time setup</div>
+      <div class="pricing-amount"><span>$</span>300</div>
+      <div class="pricing-period">Setup fee — limited venues</div>
       <ul class="pricing-features">
         <li>Full data onboarding</li>
         <li>Allergen matrix setup + validation</li>
@@ -1228,15 +1490,15 @@
     </div>
 
     <div class="pricing-card featured">
-      <div class="pricing-badge">Monthly</div>
-      <div class="pricing-label">Per venue</div>
-      <div class="pricing-amount"><span>$</span>149</div>
-      <div class="pricing-period">per month</div>
+      <div class="pricing-badge">Introductory</div>
+      <div class="pricing-label">Per venue / per month</div>
+      <div class="pricing-amount"><span>$</span>50</div>
+      <div class="pricing-period">per month — no lock-in</div>
       <ul class="pricing-features">
         <li>Unlimited WhatsApp queries</li>
         <li>All modules included</li>
-        <li>Data updates as needed</li>
         <li>Multi-language support</li>
+        <li>Data updates as needed</li>
         <li>Cancel anytime</li>
       </ul>
       <a href="#waitlist" class="btn-primary" style="display:block; text-align:center;">Book a Demo</a>
@@ -1244,9 +1506,95 @@
   </div>
 </section>
 
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-header fade-up">
+    <h2>Questions venue owners actually ask.</h2>
+    <p>If you're evaluating Mise for your venue, these are the things that matter. Straight answers, no fluff.</p>
+  </div>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">Do my staff need to download an app?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <p><strong>No.</strong> Mise works entirely through WhatsApp — the app your staff already use every day. No download, no account, no password. If they can send a message, they can use Mise. That's the whole point.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">What can Mise actually answer?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <p>Allergen queries, recipe lookups, kitchen and FOH rosters, food cost calculations, supplier orders, kitchen conversions, and playlist recommendations — all from <strong>your venue's actual data</strong>. Mise doesn't answer from generic knowledge. It answers from what you've built.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">Is Mise safe to use for allergen queries?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <p>Yes — and this is where Mise is most opinionated. Every allergen is marked <strong>PRESENT or NOT PRESENT</strong>. No approximations, no maybes. Mise never guesses on allergens. It also distinguishes between Gluten Free and Coeliac Safe — because those are not the same thing. Severe allergies are always confirmed with the kitchen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">How long does setup take?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <p>Most venues are live within <strong>48 hours</strong> of signing up. The $500 setup fee covers your full data onboarding — menu, allergens, recipes, staff, suppliers. We handle the heavy lifting. You get a 30-minute onboarding call, and from there your team can start using Mise immediately.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">What does it cost?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <p><strong>$300 AUD setup</strong> — introductory rate, one time, covers full onboarding and allergen validation. <strong>$50 AUD per month</strong> per venue, no lock-in contract. Cancel anytime. For most venues that's less than one hour of management labour per month.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">What languages does Mise support?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <p>Mise detects the language of each message and replies in kind. <strong>Spanish, Mandarin, Japanese, Korean, Portuguese</strong> — multilingual kitchens are the norm in hospitality. Mise works with that, not against it. No configuration required.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- CTA -->
 <section class="cta-section" id="waitlist">
-  <h2>Stop managing.<br>Start cooking.</h2>
+  <h2>Start running a smarter venue with Mise.</h2>
   <p>Get Mise running in your venue in under 30 minutes. No contracts. No complexity. Just WhatsApp.</p>
   <div class="email-form">
     <input type="email" placeholder="your@restaurant.com.au">
@@ -1285,6 +1633,16 @@
     }, { threshold: 0 });
     document.querySelectorAll('.fade-up:not(.visible)').forEach(el => obs.observe(el));
   }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
 </script>
 
 </body>
